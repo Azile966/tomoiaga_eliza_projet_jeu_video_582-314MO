@@ -13600,6 +13600,19 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!134 &429583506
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ' (Instance)'
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
 --- !u!1001 &432539274
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14663,8 +14676,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ColliderEventSystem::ColliderEventSystem.SceneAction
   operation: 0
-  sceneAsset: {fileID: 102900000, guid: 8309a99293d4d8b448412cb17e2731a2, type: 3}
-  scenePath: Assets/_/Scenes/Niveau_2.unity
+  sceneAsset: {fileID: 102900000, guid: c393363f906f1604f9fb97b13556311d, type: 3}
+  scenePath: "Assets/_/Scenes/Niveau_2 apr\xE8s 3.unity"
   additive: 0
 --- !u!114 &589607125
 MonoBehaviour:
@@ -14720,7 +14733,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 589607123}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 692129982}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -15848,6 +15861,19 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!134 &692129982
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
 --- !u!43 &707485982
 Mesh:
   m_ObjectHideFlags: 0
@@ -19922,7 +19948,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 874001995}
-  m_Material: {fileID: 1920031873}
+  m_Material: {fileID: 2108658562}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -19948,7 +19974,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b48b1cca128fa0a46afce9a9661c3b6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoctorFollowPlayer
-  player: {fileID: 0}
+  player: {fileID: 1339565519}
   doctorRescued: {fileID: 11400000, guid: 7a4d718b3fe711444a673d00d1eb47f8, type: 2}
   followDistance: 2.25
   followSpeed: 3
@@ -21959,7 +21985,7 @@ Camera:
   m_GameObject: {fileID: 1011346946}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 4
+  m_ClearFlags: 1
   m_BackGroundColor: {r: 0.972549, g: 0.95686275, b: 0.92941177, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
@@ -26573,7 +26599,7 @@ CharacterController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1339565513}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 429583506}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -34013,19 +34039,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -183.339, z: -90}
---- !u!134 &1920031873
-PhysicsMaterial:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ' (Instance) (Instance) (Instance)'
-  serializedVersion: 2
-  m_DynamicFriction: 0.6
-  m_StaticFriction: 0.6
-  m_Bounciness: 0
-  m_FrictionCombine: 0
-  m_BounceCombine: 0
 --- !u!1 &1941422428
 GameObject:
   m_ObjectHideFlags: 0
@@ -37085,7 +37098,7 @@ MeshCollider:
     m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
@@ -39831,6 +39844,19 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ef6ea52561f2ccd4cbc5b746b20c8892, type: 3}
+--- !u!134 &2108658562
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ' (Instance) (Instance) (Instance) (Instance) (Instance)'
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
 --- !u!1 &2131955094
 GameObject:
   m_ObjectHideFlags: 0

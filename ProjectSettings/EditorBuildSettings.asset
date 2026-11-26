@@ -21,6 +21,9 @@ EditorBuildSettings:
     path: Assets/_/Scenes/Niveau_3.unity
     guid: be9c3c166d5113e40a88fffbcf1beaed
   - enabled: 1
+    path: "Assets/_/Scenes/Niveau_2 apr\xE8s 3.unity"
+    guid: c393363f906f1604f9fb97b13556311d
+  - enabled: 1
     path: "Assets/_/Scenes/R\xE9ussite.unity"
     guid: 516ff89b809fec644be111d2f0f3ae55
   m_configObjects:

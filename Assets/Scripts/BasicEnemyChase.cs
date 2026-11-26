@@ -8,10 +8,14 @@ public sealed class BasicEnemyChase : MonoBehaviour
     [SerializeField] private IntVariable playerHp;
     [SerializeField] private PlayerHealthBar playerHealthBar;
     [SerializeField] private CharacterController characterController;
+    [SerializeField] private Animator animator;
     [SerializeField] private float detectionDistance = 12f;
     [SerializeField] private float attackDistance = 1.5f;
     [SerializeField] private float moveSpeed = 2.2f;
     [SerializeField] private float attackCooldown = 1f;
+
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+    private static readonly int AttackHash = Animator.StringToHash("Attack");
 
     private Transform player;
     private float nextAttackTime;
@@ -26,6 +30,16 @@ public sealed class BasicEnemyChase : MonoBehaviour
         if (characterController == null)
         {
             Debug.LogError("BasicEnemyChase requires a CharacterController.", this);
+        }
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
+
+        if (animator != null)
+        {
+            animator.applyRootMotion = false;
         }
     }
 
@@ -54,6 +68,7 @@ public sealed class BasicEnemyChase : MonoBehaviour
         if (player == null)
         {
             characterController.SimpleMove(Vector3.zero);
+            UpdateMovementAnimation(0f);
             return;
         }
 
@@ -64,11 +79,15 @@ public sealed class BasicEnemyChase : MonoBehaviour
 
         if (distanceToPlayer <= detectionDistance)
         {
+            if (distanceToPlayer > 0.001f)
+            {
+                transform.rotation = Quaternion.LookRotation(directionToPlayer / distanceToPlayer, Vector3.up);
+            }
+
             if (distanceToPlayer > attackDistance)
             {
                 Vector3 direction = directionToPlayer / distanceToPlayer;
                 horizontalVelocity = direction * moveSpeed;
-                transform.rotation = Quaternion.LookRotation(direction, Vector3.up);
             }
             else
             {
@@ -77,6 +96,7 @@ public sealed class BasicEnemyChase : MonoBehaviour
         }
 
         characterController.SimpleMove(horizontalVelocity);
+        UpdateMovementAnimation(horizontalVelocity.magnitude);
     }
 
     private void FindPlayer()
@@ -99,6 +119,11 @@ public sealed class BasicEnemyChase : MonoBehaviour
         }
 
         nextAttackTime = Time.time + attackCooldown;
+        if (animator != null)
+        {
+            animator.SetTrigger(AttackHash);
+        }
+
         playerHp.RuntimeValue = Mathf.Max(0, playerHp.RuntimeValue - 1);
         playerHealthBar.RefreshDisplay();
 
@@ -107,4 +132,16 @@ public sealed class BasicEnemyChase : MonoBehaviour
             SceneManager.LoadScene("Acceuil");
         }
     }
+
+    private void UpdateMovementAnimation(float speed)
+    {
+        if (animator != null)
+        {
+            animator.SetFloat(SpeedHash, speed, 0.1f, Time.deltaTime);
+        }
+    }
+
+    // Receivers for Starter Assets Walk_N / Land animation events so no warnings are logged.
+    private void OnFootstep(AnimationEvent animationEvent) { }
+    private void OnLand(AnimationEvent animationEvent) { }
 }
