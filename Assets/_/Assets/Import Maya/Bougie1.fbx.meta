@@ -3,7 +3,22 @@ guid: 191d116a4f61b9f4d9dca907b25cfea9
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Flamme
+    second: {fileID: 2100000, guid: 79fd25a238f8e8f439f19327d00d0a38, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: m_che_2
+    second: {fileID: 2100000, guid: d7474e98e9f93f94ea9fc57a5baf80e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wax
+    second: {fileID: 2100000, guid: 596f78de454e5d14e8c9cea4bbd78b0f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

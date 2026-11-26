@@ -3,7 +3,27 @@ guid: ecb774961ea17de4faac91c115db2c9b
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Flamme
+    second: {fileID: 2100000, guid: 2f700c835f8cde945b9d183aa2f9eb1f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: m_che_2
+    second: {fileID: 2100000, guid: d0a57e5c07bebb944989560cc4993cd4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: openPBR_shader1
+    second: {fileID: 2100000, guid: 36598e05fa128314987bfc0e4bda260c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wax
+    second: {fileID: 2100000, guid: 8780ac94b743427469485ba1dd8b6250, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

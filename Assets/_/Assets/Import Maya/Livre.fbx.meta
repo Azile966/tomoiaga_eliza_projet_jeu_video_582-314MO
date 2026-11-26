@@ -3,7 +3,17 @@ guid: 3dd29de64c5df594dbfc7cdf99f33034
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Feuilles
+    second: {fileID: 2100000, guid: 3eca36676dfa21544a7e0a97037aa373, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Livre
+    second: {fileID: 2100000, guid: 72a5d8b638693a742a00280b8ea54287, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
