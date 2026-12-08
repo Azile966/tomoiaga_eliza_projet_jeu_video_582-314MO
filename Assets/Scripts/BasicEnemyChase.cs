@@ -1,6 +1,5 @@
 using ColliderEventSystem;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(CharacterController))]
 public sealed class BasicEnemyChase : MonoBehaviour
@@ -9,6 +8,8 @@ public sealed class BasicEnemyChase : MonoBehaviour
     [SerializeField] private PlayerHealthBar playerHealthBar;
     [SerializeField] private CharacterController characterController;
     [SerializeField] private Animator animator;
+    [SerializeField] private AudioClip walkingFootstepClip;
+    [SerializeField, Range(0f, 1f)] private float walkingFootstepVolume = 0.18f;
     [SerializeField] private float detectionDistance = 12f;
     [SerializeField] private float attackDistance = 1.5f;
     [SerializeField] private float moveSpeed = 2.2f;
@@ -18,6 +19,8 @@ public sealed class BasicEnemyChase : MonoBehaviour
     private static readonly int AttackHash = Animator.StringToHash("Attack");
 
     private Transform player;
+    private AudioSource walkingAudioSource;
+    private bool canPlayFootsteps;
     private float nextAttackTime;
 
     private void Awake()
@@ -41,6 +44,12 @@ public sealed class BasicEnemyChase : MonoBehaviour
         {
             animator.applyRootMotion = false;
         }
+        else
+        {
+            Debug.LogError("BasicEnemyChase requires an Animator for footstep animation events.", this);
+        }
+
+        InitializeFootstepAudio();
     }
 
     private void Start()
@@ -62,6 +71,7 @@ public sealed class BasicEnemyChase : MonoBehaviour
     {
         if (characterController == null)
         {
+            StopFootstepAudio();
             return;
         }
 
@@ -69,6 +79,7 @@ public sealed class BasicEnemyChase : MonoBehaviour
         {
             characterController.SimpleMove(Vector3.zero);
             UpdateMovementAnimation(0f);
+            UpdateFootstepAudio(0f);
             return;
         }
 
@@ -96,7 +107,15 @@ public sealed class BasicEnemyChase : MonoBehaviour
         }
 
         characterController.SimpleMove(horizontalVelocity);
+        Vector3 actualVelocity = characterController.velocity;
+        actualVelocity.y = 0f;
         UpdateMovementAnimation(horizontalVelocity.magnitude);
+        UpdateFootstepAudio(actualVelocity.magnitude);
+    }
+
+    private void OnDisable()
+    {
+        StopFootstepAudio();
     }
 
     private void FindPlayer()
@@ -129,7 +148,7 @@ public sealed class BasicEnemyChase : MonoBehaviour
 
         if (playerHp.RuntimeValue == 0)
         {
-            SceneManager.LoadScene("Acceuil");
+            playerHealthBar.ShowGameOver();
         }
     }
 
@@ -141,7 +160,101 @@ public sealed class BasicEnemyChase : MonoBehaviour
         }
     }
 
-    // Receivers for Starter Assets Walk_N / Land animation events so no warnings are logged.
-    private void OnFootstep(AnimationEvent animationEvent) { }
+    private void InitializeFootstepAudio()
+    {
+        AudioSource[] existingSources = GetComponents<AudioSource>();
+        for (int i = 0; i < existingSources.Length; i++)
+        {
+            if (existingSources[i].clip == walkingFootstepClip && walkingFootstepClip != null)
+            {
+                walkingAudioSource = existingSources[i];
+                break;
+            }
+        }
+
+        if (walkingAudioSource == null)
+        {
+            for (int i = 0; i < existingSources.Length; i++)
+            {
+                if (existingSources[i].clip == null)
+                {
+                    walkingAudioSource = existingSources[i];
+                    break;
+                }
+            }
+        }
+
+        if (walkingAudioSource == null)
+        {
+            walkingAudioSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        if (walkingFootstepClip == null)
+        {
+            Debug.LogError("BasicEnemyChase requires a walking footstep clip.", this);
+            return;
+        }
+
+        EntityId entityId = GetEntityId();
+        System.Random variation = new System.Random(entityId.GetHashCode());
+        walkingAudioSource.enabled = true;
+        walkingAudioSource.clip = walkingFootstepClip;
+        walkingAudioSource.playOnAwake = false;
+        walkingAudioSource.loop = true;
+        walkingAudioSource.spatialBlend = 1f;
+        walkingAudioSource.dopplerLevel = 0f;
+        walkingAudioSource.rolloffMode = AudioRolloffMode.Logarithmic;
+        walkingAudioSource.minDistance = 1f;
+        walkingAudioSource.maxDistance = 18f;
+        walkingAudioSource.pitch = 0.92f + (float)variation.NextDouble() * 0.16f;
+        walkingAudioSource.volume = walkingFootstepVolume * (0.9f + (float)variation.NextDouble() * 0.2f);
+        walkingAudioSource.Stop();
+    }
+
+    public void OnFootstep()
+    {
+        if (!canPlayFootsteps || walkingAudioSource == null || walkingAudioSource.isPlaying)
+        {
+            return;
+        }
+
+        walkingAudioSource.Play();
+    }
+
+    private void UpdateFootstepAudio(float horizontalSpeed)
+    {
+        if (walkingAudioSource == null)
+        {
+            return;
+        }
+
+        bool shouldPlay = horizontalSpeed > 0.1f
+            && characterController != null
+            && characterController.isGrounded
+            && Time.timeScale > 0f;
+        canPlayFootsteps = shouldPlay;
+
+        if (shouldPlay)
+        {
+            if (!walkingAudioSource.isPlaying)
+            {
+                walkingAudioSource.Play();
+            }
+        }
+        else
+        {
+            StopFootstepAudio();
+        }
+    }
+
+    private void StopFootstepAudio()
+    {
+        canPlayFootsteps = false;
+        if (walkingAudioSource != null && walkingAudioSource.isPlaying)
+        {
+            walkingAudioSource.Stop();
+        }
+    }
+
     private void OnLand(AnimationEvent animationEvent) { }
 }

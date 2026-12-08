@@ -1,2 +1,16 @@
 fileFormatVersion: 2
 guid: b48b1cca128fa0a46afce9a9661c3b6f
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - player: {instanceID: 0}
+  - doctorRescued: {instanceID: 0}
+  - interactionPrompt: {instanceID: 0}
+  - playerHp: {fileID: 11400000, guid: ec3b9a6cde22a044e9d21e0bfa4ab909, type: 2}
+  - visualSkeletonRoot: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

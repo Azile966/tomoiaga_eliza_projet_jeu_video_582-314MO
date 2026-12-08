@@ -1,9 +1,9 @@
 using System.Collections;
+using ColliderEventSystem;
 using UnityEngine;
 
 /// <summary>
-/// Controls a Resonant cultist in Niveau_3: immediately channels the summoning ritual
-/// without player interaction, summons La Voix, and dies.
+/// Controls a Resonant cultist that channels from level start and collapses after La Voix manifests.
 /// </summary>
 public sealed class ResonantRitual : MonoBehaviour
 {
@@ -12,10 +12,13 @@ public sealed class ResonantRitual : MonoBehaviour
     [SerializeField, Min(0.1f)] private float ritualDuration = 1.6f;
     [SerializeField, Min(0.1f)] private float deathDuration = 2.0f;
 
+    [SerializeField] private BoolVariable doctorRescued;
+
     private static readonly int RitualHash = Animator.StringToHash("Ritual");
     private static readonly int DieHash = Animator.StringToHash("Die");
 
     private Light ritualLight;
+    private bool collapseRequested;
 
     private void Awake()
     {
@@ -27,6 +30,11 @@ public sealed class ResonantRitual : MonoBehaviour
         if (animator != null)
         {
             animator.applyRootMotion = false;
+        }
+
+        if (doctorRescued == null)
+        {
+            Debug.LogError("ResonantRitual requires the doctor_rescued BoolVariable.", this);
         }
     }
 
@@ -45,6 +53,23 @@ public sealed class ResonantRitual : MonoBehaviour
         CreateRitualGlow();
         StartCoroutine(PerformSummonAndDie());
     }
+
+    public void BeginCollapse()
+    {
+        if (collapseRequested)
+        {
+            return;
+        }
+
+        if (laVoix == null || !laVoix.IsManifested)
+        {
+            Debug.LogError("A Resonant can collapse only after La Voix has manifested.", this);
+            return;
+        }
+
+        collapseRequested = true;
+    }
+
 
     private void CreateRitualGlow()
     {
@@ -66,7 +91,7 @@ public sealed class ResonantRitual : MonoBehaviour
         }
 
         float elapsed = 0f;
-        while (elapsed < ritualDuration)
+        while (!collapseRequested)
         {
             elapsed += Time.deltaTime;
             if (ritualLight != null)
@@ -74,11 +99,6 @@ public sealed class ResonantRitual : MonoBehaviour
                 ritualLight.intensity = 2.5f + Mathf.Sin(elapsed * 12f) * 1.5f;
             }
             yield return null;
-        }
-
-        if (laVoix != null)
-        {
-            laVoix.RegisterSummonContribution();
         }
 
         if (animator != null)
