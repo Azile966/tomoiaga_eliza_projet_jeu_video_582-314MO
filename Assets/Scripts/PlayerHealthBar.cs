@@ -153,17 +153,17 @@ public sealed class PlayerHealthBar : MonoBehaviour
         Image panelImage = gameOverPanel.GetComponent<Image>();
         panelImage.color = new Color(0.02f, 0.025f, 0.05f, 0.88f);
 
-        CreateLabel("GameOverTitle", "GAME OVER", gameOverPanel.transform, new Vector2(0f, 140f), new Vector2(900f, 110f), 72f);
+        CreateLabel("GameOverTitle", "PARTIE TERMINÉE", gameOverPanel.transform, new Vector2(0f, 140f), new Vector2(900f, 110f), 72f);
         if (SceneManager.GetActiveScene().name == "Niveau_3")
         {
-            CreateButton("RestartButton", "RETRY LEVEL", gameOverPanel.transform, new Vector2(0f, 10f), RetryCurrentLevel);
+            CreateButton("RestartButton", "RÉESSAYER", gameOverPanel.transform, new Vector2(0f, 10f), RetryCurrentLevel);
         }
         else
         {
-            CreateButton("RestartButton", "RESTART", gameOverPanel.transform, new Vector2(0f, 10f), RestartGame);
+            CreateButton("RestartButton", "RECOMMENCER", gameOverPanel.transform, new Vector2(0f, 10f), RestartGame);
         }
 
-        CreateButton("MainMenuButton", "MAIN MENU", gameOverPanel.transform, new Vector2(0f, -80f), ReturnToMainMenu);
+        CreateButton("MainMenuButton", "MENU PRINCIPAL", gameOverPanel.transform, new Vector2(0f, -80f), ReturnToMainMenu);
     }
 
     private void RetryCurrentLevel()

@@ -30416,6 +30416,7 @@ GameObject:
   - component: {fileID: 358300325}
   - component: {fileID: 358300324}
   - component: {fileID: 358300323}
+  - component: {fileID: 358300328}
   m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
@@ -30440,6 +30441,21 @@ MonoBehaviour:
   healthSegment1: {fileID: 311775664}
   healthSegment2: {fileID: 876781799}
   healthSegment3: {fileID: 1108499877}
+--- !u!114 &358300328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 358300322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d8358ff68a644d2bfc3ad2d8d26e048, type: 3}
+  m_Name: ''
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectiveDisplay
+  objectiveType: 3
+  objectiveVariable: {fileID: 0}
+  bookCounter: {fileID: 0}
 --- !u!114 &358300324
 MonoBehaviour:
   m_ObjectHideFlags: 0

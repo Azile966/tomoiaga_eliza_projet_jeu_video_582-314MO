@@ -16,6 +16,16 @@ public sealed class BookCollectionCounter : MonoBehaviour
     private int collectedCount;
     private int totalCount;
 
+    public int CollectedCount
+    {
+        get { return collectedCount; }
+    }
+
+    public int TotalCount
+    {
+        get { return totalCount; }
+    }
+
     private void Awake()
     {
         Canvas canvas = GetComponent<Canvas>();
@@ -75,26 +85,12 @@ public sealed class BookCollectionCounter : MonoBehaviour
         {
             Debug.LogError("BookCollectionCounter requires an existing pickup sound clip.", this);
         }
-        else
-        {
-            Debug.Log(
-                $"[BookPickup] Audio ready on '{pickupAudioSource.gameObject.name}': clip='{pickupSound.name}', " +
-                $"enabled={pickupAudioSource.isActiveAndEnabled}, volume={pickupAudioSource.volume}, " +
-                $"mute={pickupAudioSource.mute}, mixer={(pickupAudioSource.outputAudioMixerGroup == null ? "Default" : pickupAudioSource.outputAudioMixerGroup.name)}.",
-                this);
-        }
 
         RefreshDisplay();
-        Debug.Log(
-            $"[BookPickup] Objective UI ready: canvasEnabled={canvas.enabled}, renderMode={canvas.renderMode}, " +
-            $"textEnabled={counterLabel.enabled}, font='{counterLabel.font.name}', text='{counterLabel.text}'.",
-            this);
     }
 
     public bool RegisterPickup(GameObject pickup)
     {
-        Debug.Log($"[BookPickup] RegisterPickup reached for '{(pickup != null ? pickup.name : "null")}'.", this);
-
         if (pickup == null)
         {
             Debug.LogError("BookCollectionCounter received a null pickup.", this);
@@ -119,13 +115,16 @@ public sealed class BookCollectionCounter : MonoBehaviour
 
         if (!collectedPickups.Add(pickup))
         {
-            Debug.LogWarning($"[BookPickup] Ignored duplicate pickup '{pickup.name}'.", this);
             return false;
         }
 
         collectedCount++;
         RefreshDisplay();
-        Debug.Log($"[BookPickup] Registered '{pickup.name}': {collectedCount}/{totalCount}.", this);
+        ObjectiveDisplay objectiveDisplay = GetComponent<ObjectiveDisplay>();
+        if (objectiveDisplay != null)
+        {
+            objectiveDisplay.RefreshBookProgress();
+        }
 
         if (pickupSound == null)
         {
@@ -138,15 +137,6 @@ public sealed class BookCollectionCounter : MonoBehaviour
         else
         {
             pickupAudioSource.PlayOneShot(pickupSound, pickupVolume);
-            string mixerRoute = pickupAudioSource.outputAudioMixerGroup == null
-                ? "Default"
-                : pickupAudioSource.outputAudioMixerGroup.name;
-            Debug.Log(
-                $"[BookPickup] PlayOneShot requested: clip='{pickupSound.name}', source='{pickupAudioSource.gameObject.name}', " +
-                $"enabled={pickupAudioSource.isActiveAndEnabled}, volume={pickupAudioSource.volume}, " +
-                $"pickupVolume={pickupVolume}, mute={pickupAudioSource.mute}, mixer={mixerRoute}, " +
-                $"isPlaying={pickupAudioSource.isPlaying}.",
-                this);
         }
 
         return true;
@@ -208,9 +198,7 @@ public sealed class BookCollectionCounter : MonoBehaviour
     {
         if (counterLabel != null)
         {
-            counterLabel.text = collectedCount >= totalCount
-                ? "ALL BOOKS COLLECTED!"
-                : $"BOOKS COLLECTED: {collectedCount}/{totalCount}\nFind all {totalCount} books to continue.";
+            counterLabel.text = $"LIVRES TROUVÉS : {collectedCount}/{totalCount}";
         }
     }
 }

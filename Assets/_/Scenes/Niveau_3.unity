@@ -6398,6 +6398,7 @@ GameObject:
   - component: {fileID: 642922048}
   - component: {fileID: 642922047}
   - component: {fileID: 642922046}
+  - component: {fileID: 642922051}
   m_Layer: 0
   m_Name: HP
   m_TagString: Untagged
@@ -6508,6 +6509,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &642922051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642922045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d8358ff68a644d2bfc3ad2d8d26e048, type: 3}
+  m_Name: ''
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectiveDisplay
+  objectiveType: 2
+  objectiveVariable: {fileID: 11400000, guid: 7a4d718b3fe711444a673d00d1eb47f8, type: 2}
+  bookCounter: {fileID: 0}
 --- !u!1001 &645379582
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11835,7 +11851,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Press F to rescue Dr. Mara Vellin
+  m_Text: Appuyez sur F pour sauver le docteur Mara Vellin.
 --- !u!222 &1087451064
 CanvasRenderer:
   m_ObjectHideFlags: 0

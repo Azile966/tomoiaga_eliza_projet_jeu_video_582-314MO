@@ -28737,6 +28737,7 @@ GameObject:
   - component: {fileID: 358300323}
   - component: {fileID: 2140000004}
   - component: {fileID: 720000000000000014}
+  - component: {fileID: 2140000005}
   m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
@@ -28905,7 +28906,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "BOOKS COLLECTED: 0/3\nFind all 3 books to continue."
+  m_text: "LIVRES TROUVÉS : 0/3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -174955,6 +174956,21 @@ MonoBehaviour:
   - {fileID: 671765129}
   pickupSound: {fileID: 8300000, guid: 9ea3fd4e886eed14ea01e15a6a27dbac, type: 3}
   pickupVolume: 0.75
+--- !u!114 &2140000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 358300322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d8358ff68a644d2bfc3ad2d8d26e048, type: 3}
+  m_Name: ''
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectiveDisplay
+  objectiveType: 1
+  objectiveVariable: {fileID: 0}
+  bookCounter: {fileID: 2140000004}
 --- !u!1 &2140674427
 GameObject:
   m_ObjectHideFlags: 0
