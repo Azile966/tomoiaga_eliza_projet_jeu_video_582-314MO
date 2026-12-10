@@ -53,6 +53,8 @@ namespace StarterAssets
 
 		// cinemachine
 		private float _cinemachineTargetPitch;
+		public float CameraRollOffset { get; set; }
+		public float TemporaryMovementSpeedMultiplier { get; set; } = 1f;
 
 		// player
 		private float _speed;
@@ -132,7 +134,8 @@ namespace StarterAssets
 		private void CameraRotation()
 		{
 			// if there is an input
-			if (_input.look.sqrMagnitude >= _threshold)
+			bool hasLookInput = _input.look.sqrMagnitude >= _threshold;
+			if (hasLookInput)
 			{
 				//Don't multiply mouse input by Time.deltaTime
 				float deltaTimeMultiplier = _input.lookFromTouch ? Time.deltaTime : 1.0f;
@@ -144,10 +147,18 @@ namespace StarterAssets
 				_cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);
 
 				// Update Cinemachine camera target pitch
-				CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0.0f, 0.0f);
+				CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0.0f, CameraRollOffset);
 
 				// rotate the player left and right
 				transform.Rotate(Vector3.up * _rotationVelocity);
+			}
+			else
+			{
+				Vector3 targetAngles = CinemachineCameraTarget.transform.localEulerAngles;
+				if (Mathf.Abs(CameraRollOffset) > 0.001f || Mathf.Abs(Mathf.DeltaAngle(targetAngles.z, 0.0f)) > 0.01f)
+				{
+					CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(targetAngles.x, targetAngles.y, CameraRollOffset);
+				}
 			}
 		}
 
@@ -155,6 +166,8 @@ namespace StarterAssets
 		{
 			// set target speed based on move speed, sprint speed and if sprint is pressed
 			float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
+			float movementSpeedMultiplier = Mathf.Clamp01(TemporaryMovementSpeedMultiplier);
+			targetSpeed *= movementSpeedMultiplier;
 
 			// a simplistic acceleration and deceleration designed to be easy to remove, replace, or iterate upon
 
@@ -169,7 +182,11 @@ namespace StarterAssets
 			float inputMagnitude = _input.analogMovement ? _input.move.magnitude : 1f;
 
 			// accelerate or decelerate to target speed
-			if (currentHorizontalSpeed < targetSpeed - speedOffset || currentHorizontalSpeed > targetSpeed + speedOffset)
+			if (movementSpeedMultiplier <= 0f)
+			{
+				_speed = 0f;
+			}
+			else if (currentHorizontalSpeed < targetSpeed - speedOffset || currentHorizontalSpeed > targetSpeed + speedOffset)
 			{
 				// creates curved result rather than a linear one giving a more organic speed change
 				// note T in Lerp is clamped, so we don't need to clamp our speed

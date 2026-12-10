@@ -154,32 +154,9 @@ public sealed class PlayerHealthBar : MonoBehaviour
         panelImage.color = new Color(0.02f, 0.025f, 0.05f, 0.88f);
 
         CreateLabel("GameOverTitle", "PARTIE TERMINÉE", gameOverPanel.transform, new Vector2(0f, 140f), new Vector2(900f, 110f), 72f);
-        if (SceneManager.GetActiveScene().name == "Niveau_3")
-        {
-            CreateButton("RestartButton", "RÉESSAYER", gameOverPanel.transform, new Vector2(0f, 10f), RetryCurrentLevel);
-        }
-        else
-        {
-            CreateButton("RestartButton", "RECOMMENCER", gameOverPanel.transform, new Vector2(0f, 10f), RestartGame);
-        }
+        CreateButton("RestartButton", "RECOMMENCER", gameOverPanel.transform, new Vector2(0f, 10f), RestartGame);
 
         CreateButton("MainMenuButton", "MENU PRINCIPAL", gameOverPanel.transform, new Vector2(0f, -80f), ReturnToMainMenu);
-    }
-
-    private void RetryCurrentLevel()
-    {
-        if (playerHp == null || doctorRescued == null)
-        {
-            Debug.LogError("Retrying Niveau_3 requires the player_hp and doctor_rescued variables.", this);
-            return;
-        }
-
-        playerHp.RuntimeValue = 3;
-        doctorRescued.RuntimeValue = false;
-        Time.timeScale = 1f;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-        SceneManager.LoadScene("Niveau_3");
     }
 
     private void RestartGame()

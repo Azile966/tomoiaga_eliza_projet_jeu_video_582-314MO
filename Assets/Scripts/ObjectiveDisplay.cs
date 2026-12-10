@@ -17,6 +17,7 @@ public sealed class ObjectiveDisplay : MonoBehaviour
     [SerializeField] private ObjectiveType objectiveType;
     [SerializeField] private BoolVariable objectiveVariable;
     [SerializeField] private BookCollectionCounter bookCounter;
+    [SerializeField] private TMP_FontAsset objectiveFont;
 
     private TextMeshProUGUI objectiveLabel;
     private string displayedObjective;
@@ -63,7 +64,7 @@ public sealed class ObjectiveDisplay : MonoBehaviour
         panelRect.anchorMin = new Vector2(0f, 1f);
         panelRect.anchorMax = new Vector2(0f, 1f);
         panelRect.pivot = new Vector2(0f, 1f);
-        panelRect.anchoredPosition = new Vector2(24f, -24f);
+        panelRect.anchoredPosition = new Vector2(24f, -250f);
         panelRect.sizeDelta = new Vector2(560f, 112f);
 
         Image panelImage = panelObject.GetComponent<Image>();
@@ -78,15 +79,16 @@ public sealed class ObjectiveDisplay : MonoBehaviour
         labelObject.transform.SetParent(panelObject.transform, false);
 
         objectiveLabel = labelObject.GetComponent<TextMeshProUGUI>();
-        if (TMP_Settings.defaultFontAsset == null)
+        TMP_FontAsset font = objectiveFont != null ? objectiveFont : TMP_Settings.defaultFontAsset;
+        if (font == null)
         {
-            Debug.LogError("ObjectiveDisplay requires a default TextMeshPro font asset.", this);
+            Debug.LogError("ObjectiveDisplay requires an objective or default TextMeshPro font asset.", this);
             enabled = false;
             return;
         }
 
-        objectiveLabel.font = TMP_Settings.defaultFontAsset;
-        objectiveLabel.fontSize = 22f;
+        objectiveLabel.font = font;
+        objectiveLabel.fontSize = 24f;
         objectiveLabel.fontStyle = FontStyles.Bold;
         objectiveLabel.alignment = TextAlignmentOptions.TopLeft;
         objectiveLabel.color = Color.white;
@@ -148,7 +150,7 @@ public sealed class ObjectiveDisplay : MonoBehaviour
             case ObjectiveType.RescueDoctor:
                 return objectiveVariable.RuntimeValue
                     ? "OBJECTIF : S'échapper !"
-                    : "OBJECTIF : Sauver le docteur.";
+                    : "OBJECTIF : Sauvez la docteure.";
 
             case ObjectiveType.Escape:
                 return "OBJECTIF : S'échapper !";

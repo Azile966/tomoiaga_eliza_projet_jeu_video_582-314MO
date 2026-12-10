@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -11,7 +10,6 @@ public sealed class BookCollectionCounter : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float pickupVolume = 0.75f;
 
     private readonly HashSet<GameObject> collectedPickups = new HashSet<GameObject>();
-    private TextMeshProUGUI counterLabel;
     private AudioSource pickupAudioSource;
     private int collectedCount;
     private int totalCount;
@@ -60,13 +58,6 @@ public sealed class BookCollectionCounter : MonoBehaviour
             }
         }
 
-        counterLabel = FindOrCreateCounterLabel(canvas);
-        if (counterLabel == null)
-        {
-            enabled = false;
-            return;
-        }
-
         pickupAudioSource = GetComponent<AudioSource>();
         if (pickupAudioSource == null)
         {
@@ -85,8 +76,6 @@ public sealed class BookCollectionCounter : MonoBehaviour
         {
             Debug.LogError("BookCollectionCounter requires an existing pickup sound clip.", this);
         }
-
-        RefreshDisplay();
     }
 
     public bool RegisterPickup(GameObject pickup)
@@ -119,7 +108,6 @@ public sealed class BookCollectionCounter : MonoBehaviour
         }
 
         collectedCount++;
-        RefreshDisplay();
         ObjectiveDisplay objectiveDisplay = GetComponent<ObjectiveDisplay>();
         if (objectiveDisplay != null)
         {
@@ -140,65 +128,5 @@ public sealed class BookCollectionCounter : MonoBehaviour
         }
 
         return true;
-    }
-
-    private TextMeshProUGUI FindOrCreateCounterLabel(Canvas canvas)
-    {
-        Transform existingTransform = canvas.transform.Find("BookCounterText");
-        TextMeshProUGUI label;
-        if (existingTransform != null)
-        {
-            label = existingTransform.GetComponent<TextMeshProUGUI>();
-        }
-        else
-        {
-            GameObject labelObject = new GameObject(
-                "BookCounterText",
-                typeof(RectTransform),
-                typeof(CanvasRenderer),
-                typeof(TextMeshProUGUI));
-            labelObject.transform.SetParent(canvas.transform, false);
-            label = labelObject.GetComponent<TextMeshProUGUI>();
-        }
-
-        if (label == null)
-        {
-            Debug.LogError("BookCounterText must have a TextMeshProUGUI component.", this);
-            return null;
-        }
-
-        if (label.font == null)
-        {
-            label.font = TMP_Settings.defaultFontAsset;
-        }
-
-        if (label.font == null)
-        {
-            Debug.LogError("Book counter UI requires a valid TextMeshPro font asset.", this);
-            return null;
-        }
-
-        RectTransform labelRect = label.rectTransform;
-        labelRect.anchorMin = Vector2.one;
-        labelRect.anchorMax = Vector2.one;
-        labelRect.pivot = Vector2.one;
-        labelRect.anchoredPosition = new Vector2(-24f, -24f);
-        labelRect.sizeDelta = new Vector2(480f, 90f);
-        label.gameObject.SetActive(true);
-        label.enabled = true;
-        label.fontSize = 22f;
-        label.fontStyle = FontStyles.Bold;
-        label.alignment = TextAlignmentOptions.TopRight;
-        label.color = Color.white;
-        label.raycastTarget = false;
-        return label;
-    }
-
-    private void RefreshDisplay()
-    {
-        if (counterLabel != null)
-        {
-            counterLabel.text = $"LIVRES TROUVÉS : {collectedCount}/{totalCount}";
-        }
     }
 }

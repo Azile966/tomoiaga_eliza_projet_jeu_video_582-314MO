@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d7fd9488000d3734a9e00ee676215985, type: 3}
   m_Name: Niveau2Apres3AtmosphereProfile
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   components:
   - {fileID: 5749634484065173643}
   - {fileID: 5507871002306820115}
@@ -28,7 +28,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b2db86121404754db890f4c8dfe81b2, type: 3}
   m_Name: Bloom
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   active: 1
   skipIterations:
     m_OverrideState: 1
@@ -78,7 +78,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 899c54efeace73346a0a16faa3afe726, type: 3}
   m_Name: Vignette
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   active: 1
   color:
     m_OverrideState: 1
@@ -88,7 +88,7 @@ MonoBehaviour:
     m_Value: {x: 0.5, y: 0.5}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.22
+    m_Value: 0.1
   smoothness:
     m_OverrideState: 1
     m_Value: 0.5
@@ -106,7 +106,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 29fa0085f50d5e54f8144f766051a691, type: 3}
   m_Name: FilmGrain
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   active: 1
   type:
     m_OverrideState: 1
@@ -131,14 +131,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66f335fb1ffd8684294ad653bf1c7564, type: 3}
   m_Name: ColorAdjustments
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: -0.5
+    m_Value: -0.15
   contrast:
     m_OverrideState: 1
-    m_Value: 8
+    m_Value: 2
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 0.82, g: 0.88, b: 1, a: 1}
@@ -147,4 +147,4 @@ MonoBehaviour:
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: -22
+    m_Value: -8

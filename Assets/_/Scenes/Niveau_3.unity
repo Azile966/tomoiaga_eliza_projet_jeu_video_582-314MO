@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 0.8
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.08, g: 0.12, b: 0.2, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 6fe9a85307744e9439e4235ddff7ae6b, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -461,6 +461,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -469,6 +477,20 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 545361876}
   m_SourcePrefab: {fileID: 100100000, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+--- !u!134 &50050245
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ' (Instance) (Instance) (Instance) (Instance) (Instance) (Instance) (Instance)
+    (Instance)'
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
 --- !u!1001 &58984930
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1223,6 +1245,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1230,6 +1260,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1970223508}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1970223509}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1970223510}
   m_SourcePrefab: {fileID: 100100000, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
 --- !u!1 &126076861
 GameObject:
@@ -2535,6 +2571,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (2)
@@ -3450,6 +3490,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -273.339, z: 0}
+--- !u!134 &254582585
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ' (Instance) (Instance) (Instance) (Instance) (Instance) (Instance)'
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
 --- !u!1001 &267462783
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4325,6 +4378,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4593,6 +4654,19 @@ PhysicsMaterial:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: 
+  serializedVersion: 2
+  m_DynamicFriction: 0.6
+  m_StaticFriction: 0.6
+  m_Bounciness: 0
+  m_FrictionCombine: 0
+  m_BounceCombine: 0
+--- !u!134 &419507251
+PhysicsMaterial:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ' (Instance) (Instance) (Instance)'
   serializedVersion: 2
   m_DynamicFriction: 0.6
   m_StaticFriction: 0.6
@@ -5460,6 +5534,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (3)
@@ -6100,6 +6178,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (8)
@@ -6172,6 +6254,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (12)
@@ -6236,6 +6322,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6373,6 +6467,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (6)
@@ -6519,11 +6617,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d8358ff68a644d2bfc3ad2d8d26e048, type: 3}
-  m_Name: ''
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectiveDisplay
   objectiveType: 2
   objectiveVariable: {fileID: 11400000, guid: 7a4d718b3fe711444a673d00d1eb47f8, type: 2}
   bookCounter: {fileID: 0}
+  objectiveFont: {fileID: 11400000, guid: 12a215f2636b53b4f9f5c519009f40cf, type: 2}
 --- !u!1001 &645379582
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6584,6 +6683,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (13)
@@ -6725,6 +6828,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (9)
@@ -7069,6 +7176,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8013,6 +8128,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (1)
@@ -8543,6 +8662,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (7)
@@ -9385,6 +9508,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4121957669690104, guid: 1617cfd7d856042459cec623d111378d, type: 3}
   m_PrefabInstance: {fileID: 871317296}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &872924810
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 872924813}
+  - component: {fileID: 872924812}
+  - component: {fileID: 872924811}
+  m_Layer: 0
+  m_Name: DoctorRescueProgressFill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &872924811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872924810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.62, g: 0.82, b: 0.84, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 3
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 0
+  m_FillAmount: 0
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &872924812
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872924810}
+  m_CullTransparentMesh: 1
+--- !u!224 &872924813
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872924810}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1209153535}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: -4, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &874001994
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9431,7 +9629,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 466842, guid: 236e70cfb8ad0fc448c79a2155a5d3c2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.0586724
+      value: 4.866
       objectReference: {fileID: 0}
     - target: {fileID: 466842, guid: 236e70cfb8ad0fc448c79a2155a5d3c2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -9507,6 +9705,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 184310, guid: 236e70cfb8ad0fc448c79a2155a5d3c2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 874002003}
+    - targetCorrespondingSourceObject: {fileID: 184310, guid: 236e70cfb8ad0fc448c79a2155a5d3c2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 874002007}
   m_SourcePrefab: {fileID: 100100000, guid: 236e70cfb8ad0fc448c79a2155a5d3c2, type: 3}
 --- !u!1 &874001995 stripped
 GameObject:
@@ -9547,7 +9748,7 @@ MonoBehaviour:
   source: 0
   key: 20
   actionReference: {fileID: 0}
-  triggerOn: 0
+  triggerOn: 2
 --- !u!114 &874001998
 MonoBehaviour:
   m_ObjectHideFlags: 2
@@ -9586,7 +9787,7 @@ MonoBehaviour:
   actions:
   - {fileID: 874001996}
   exitActions: []
-  holdTime: 0
+  holdTime: 2
   afterTrigger: 3
   debugLogging: 1
   showHintMaterial: 0
@@ -9603,7 +9804,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 874001995}
-  m_Material: {fileID: 2069089434}
+  m_Material: {fileID: 50050245}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -9644,6 +9845,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 466842, guid: 236e70cfb8ad0fc448c79a2155a5d3c2, type: 3}
   m_PrefabInstance: {fileID: 874001994}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &874002007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 874001995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b8a91e6be92baf4c813ffec15aab9ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoctorRescueProgressBar
+  progressFill: {fileID: 872924811}
+  doctorRescued: {fileID: 11400000, guid: 7a4d718b3fe711444a673d00d1eb47f8, type: 2}
+  fogController: {fileID: 1118464806}
 --- !u!1001 &875388716
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9704,6 +9920,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1
@@ -9768,6 +9988,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11628,6 +11856,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11688,6 +11924,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11795,7 +12039,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1209153535}
   m_Father: {fileID: 190640932}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.18}
@@ -11851,7 +12096,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Appuyez sur F pour sauver le docteur Mara Vellin.
+  m_Text: MAINTENIR [F] POUR SAUVER LE DOCTEUR
 --- !u!222 &1087451064
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -12064,7 +12309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dd29de64c5df594dbfc7cdf99f33034, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.3029256
+      value: 5.049
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3dd29de64c5df594dbfc7cdf99f33034, type: 3}
       propertyPath: m_LocalPosition.z
@@ -12358,8 +12603,10 @@ GameObject:
   - component: {fileID: 1118464805}
   - component: {fileID: 1118464804}
   - component: {fileID: 1118464803}
+  - component: {fileID: 1118464806}
+  - component: {fileID: 1118464807}
   m_Layer: 0
-  m_Name: LaVoix_Temp
+  m_Name: LaVoixBoss
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12393,22 +12640,31 @@ MonoBehaviour:
   bookFloatDuration: 3
   bookFloatHeight: 1.4
   revealDuration: 0.8
+  waitForHouseExit: 0
+  startingHouseFloor: {fileID: 0}
+  matchPlayerMovementSpeed: 0
   requiredSummoners: 4
   hideUntilSummoned: 1
   chaseSpeed: 4.6
   armAttackRange: 3.2
   oneShotRange: 1.9
   screamRange: 12
-  screamShakeAmplitude: 5
-  screamShakeFrequency: 3.5
-  screamShakeDuration: 1.2
-  appearanceShakeAmplitude: 12
-  appearanceShakeFrequency: 6
-  appearanceShakeDuration: 0.85
+  screamShakeAmplitude: 13
+  screamShakeFrequency: 9
+  screamShakeDuration: 1.3
+  closeScreamShakeAmplitude: 22
+  closeScreamShakeFrequency: 14
+  closeScreamShakeDuration: 1.3
+  screamDisorientationDuration: 1.3
+  screamMovementSpeedMultiplier: 0
+  appearanceShakeAmplitude: 2.5
+  appearanceShakeFrequency: 3
+  appearanceShakeDuration: 0.5
   attackAnimationCooldown: 1
   minScreamInterval: 5
   maxScreamInterval: 9
   screamClip: {fileID: 8300000, guid: 2a7318ea20e8ab249b5ee85e8aa2b924, type: 3}
+  screamSourceVolume: 0.2
 --- !u!143 &1118464804
 CharacterController:
   m_ObjectHideFlags: 0
@@ -12416,7 +12672,7 @@ CharacterController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118464802}
-  m_Material: {fileID: 1254669585}
+  m_Material: {fileID: 254582585}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -12450,6 +12706,124 @@ Transform:
   - {fileID: 871317298}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1118464806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118464802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0250b209d2cffff42a57e44bcdf78d2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LaVoixFogController
+  targetFogDensity: 0.06
+  targetFogStartDistance: 0
+  targetFogEndDistance: 5
+  transitionDuration: 3
+  beginOnSceneStart: 0
+  rescueHoldFogDensity: 0.04
+  rescueHoldFogStartDistance: 2
+  rescueHoldFogEndDistance: 32
+  rescueHoldFogReturnDuration: 0.4
+--- !u!82 &1118464807
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118464802}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 0.2
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1142138850
 GameObject:
   m_ObjectHideFlags: 0
@@ -12784,6 +13158,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13499,6 +13881,82 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e1099a3e66e9a3247a2badc9d49cc1e0, type: 3}
+--- !u!1 &1209153534
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1209153535}
+  - component: {fileID: 1209153537}
+  - component: {fileID: 1209153536}
+  m_Layer: 0
+  m_Name: DoctorRescueProgressBackground
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1209153535
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1209153534}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 872924813}
+  m_Father: {fileID: 1087451061}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 30}
+  m_SizeDelta: {x: 600, y: 16}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1209153536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1209153534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.055, g: 0.07, b: 0.1, a: 0.9}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1209153537
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1209153534}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1228660331
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13551,6 +14009,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13875,19 +14341,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f7e91e1d54c5ad64f8125310343f0d30, type: 3}
---- !u!134 &1254669585
-PhysicsMaterial:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ' (Instance) (Instance) (Instance)'
-  serializedVersion: 2
-  m_DynamicFriction: 0.6
-  m_StaticFriction: 0.6
-  m_Bounciness: 0
-  m_FrictionCombine: 0
-  m_BounceCombine: 0
 --- !u!1001 &1266706614
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14343,8 +14796,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55919ac34a26952479f3fc91f777b2fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MoveSpeed: 4
-  SprintSpeed: 6
+  MoveSpeed: 6
+  SprintSpeed: 6.6000004
   RotationSpeed: 1
   SpeedChangeRate: 10
   JumpHeight: 1.2
@@ -14367,7 +14820,7 @@ CharacterController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1339565513}
-  m_Material: {fileID: 1445831613}
+  m_Material: {fileID: 419507251}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -15369,6 +15822,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (4)
@@ -15381,19 +15838,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 764903935}
   m_SourcePrefab: {fileID: 100100000, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
---- !u!134 &1445831613
-PhysicsMaterial:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ' (Instance) (Instance)'
-  serializedVersion: 2
-  m_DynamicFriction: 0.6
-  m_StaticFriction: 0.6
-  m_Bounciness: 0
-  m_FrictionCombine: 0
-  m_BounceCombine: 0
 --- !u!1001 &1478040610
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15454,6 +15898,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (10)
@@ -16150,6 +16598,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18096,6 +18552,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18225,6 +18689,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18293,6 +18765,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (5)
@@ -19168,6 +19644,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (11)
@@ -19351,6 +19831,100 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!108 &1970223509
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1970223506}
+  m_Enabled: 1
+  serializedVersion: 13
+  m_Type: 2
+  m_Color: {r: 1, g: 0.49, b: 0.16, a: 1}
+  m_Intensity: 0.45
+  m_Range: 3.5
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShapeRadius: 0.025
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!114 &1970223510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1970223506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &1980747008
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20154,6 +20728,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20222,6 +20804,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7319454290875071304, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa0b749d8cb92540bfa8789b38048b3, type: 2}
     - target: {fileID: 919132149155446097, guid: 191d116a4f61b9f4d9dca907b25cfea9, type: 3}
       propertyPath: m_Name
       value: Bougie1 (14)
@@ -20474,19 +21060,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e1099a3e66e9a3247a2badc9d49cc1e0, type: 3}
---- !u!134 &2069089434
-PhysicsMaterial:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ' (Instance) (Instance) (Instance) (Instance) (Instance) (Instance)'
-  serializedVersion: 2
-  m_DynamicFriction: 0.6
-  m_StaticFriction: 0.6
-  m_Bounciness: 0
-  m_FrictionCombine: 0
-  m_BounceCombine: 0
 --- !u!1001 &2083008920
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20855,6 +21428,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bougie2 (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 3806726802203724987, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3d64a674982174941b28e5c9a68dca7b, type: 2}
+    - target: {fileID: 6173267210742701943, guid: ecb774961ea17de4faac91c115db2c9b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fa08602cae3c5741a5f72f1bb85d5b8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21177,7 +21758,7 @@ Transform:
   m_GameObject: {fileID: 710000000000000021}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.28, y: 5.1, z: -21}
+  m_LocalPosition: {x: -5.44, y: 5.1, z: -19.75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21304,7 +21885,7 @@ Transform:
   m_GameObject: {fileID: 710000000000000031}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.1, y: 5.1, z: -16.6}
+  m_LocalPosition: {x: -5.03, y: 5.1, z: -14.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21431,7 +22012,7 @@ Transform:
   m_GameObject: {fileID: 710000000000000041}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.9, y: 5.1, z: -15.8}
+  m_LocalPosition: {x: 2.72, y: 5.1, z: -20.93}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21558,7 +22139,7 @@ Transform:
   m_GameObject: {fileID: 710000000000000051}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.5, y: 5.1, z: -11.3}
+  m_LocalPosition: {x: 2.29, y: 5.1, z: -13.59}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21957,7 +22538,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: a9dd1702172fe3c428aedef55e8e004e, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.12
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 1
   Mute: 0

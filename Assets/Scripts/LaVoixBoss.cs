@@ -1,12 +1,11 @@
 using System.Collections;
 using ColliderEventSystem;
+using StarterAssets;
 using UnityEngine;
 using Unity.Cinemachine;
 
 /// <summary>
-/// Boss controller for La Voix in Niveau_3:
-/// The book floats after Dr. Mara is rescued, then La Voix manifests, waits for the Resonants to collapse,
-/// and pursues the player and doctor.
+/// Handles La Voix's Niveau_3 manifestation and Niveau_2 après 3 house-exit pursuit.
 /// </summary>
 [RequireComponent(typeof(CharacterController))]
 public sealed class LaVoixBoss : MonoBehaviour
@@ -25,6 +24,11 @@ public sealed class LaVoixBoss : MonoBehaviour
     [SerializeField, Min(0f)] private float bookFloatHeight = 1.4f;
     [SerializeField, Min(0f)] private float revealDuration = 0.8f;
 
+    [Header("House-exit pursuit")]
+    [SerializeField] private bool waitForHouseExit;
+    [SerializeField] private Collider startingHouseFloor;
+    [SerializeField] private bool matchPlayerMovementSpeed;
+
     [Header("Summoning & Awakening")]
     [SerializeField] private int requiredSummoners = 4;
     [SerializeField] private bool hideUntilSummoned = true;
@@ -37,6 +41,11 @@ public sealed class LaVoixBoss : MonoBehaviour
     [SerializeField] private float screamShakeAmplitude = 5f;
     [SerializeField] private float screamShakeFrequency = 3.5f;
     [SerializeField] private float screamShakeDuration = 1.2f;
+    [SerializeField] private float closeScreamShakeAmplitude = 10f;
+    [SerializeField] private float closeScreamShakeFrequency = 7f;
+    [SerializeField] private float closeScreamShakeDuration = 1f;
+    [SerializeField, Min(0.1f)] private float screamDisorientationDuration = 1f;
+    [SerializeField, Range(0f, 1f)] private float screamMovementSpeedMultiplier = 0.35f;
     [SerializeField] private float appearanceShakeAmplitude = 12f;
     [SerializeField] private float appearanceShakeFrequency = 6f;
     [SerializeField] private float appearanceShakeDuration = 0.85f;
@@ -44,6 +53,7 @@ public sealed class LaVoixBoss : MonoBehaviour
     [SerializeField] private float minScreamInterval = 5f;
     [SerializeField] private float maxScreamInterval = 9f;
     [SerializeField] private AudioClip screamClip;
+    [SerializeField, Range(0f, 1f)] private float screamSourceVolume = 0.2f;
 
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
@@ -53,8 +63,11 @@ public sealed class LaVoixBoss : MonoBehaviour
     private ParticleSystem auraParticles;
     private AudioSource audioSource;
     private CinemachineBrain cameraBrain;
+    private LaVoixFogController fogController;
 
     private Transform player;
+    private FirstPersonController playerMovement;
+    private CharacterController playerCharacterController;
     private int summonCount;
     private bool isSummoned;
     private bool isAwakened;
@@ -65,8 +78,13 @@ public sealed class LaVoixBoss : MonoBehaviour
     private float baseCameraNoiseFrequency;
     private bool baseCameraBrainIgnoreTimeScale;
     private Coroutine cameraShakeCoroutine;
+    private Coroutine damageDisorientationCoroutine;
+    private Vector3 damageDisplacement;
+    private float originalMovementSpeedMultiplier = 1f;
+    private bool hasMovementSpeedOverride;
     private bool manifestationSequenceStarted;
     private bool pursuitStarted;
+    private bool houseExitPursuitStarted;
     private bool appearanceEffectTriggered;
     private Material bookEmissionMaterial;
     private Light bookGlowLight;
@@ -96,6 +114,7 @@ public sealed class LaVoixBoss : MonoBehaviour
         }
 
         cachedRenderers = GetComponentsInChildren<Renderer>(true);
+        fogController = GetComponent<LaVoixFogController>();
         SetupAtmosphereAndAudio();
 
         if (cameraNoise != null)
@@ -130,6 +149,8 @@ public sealed class LaVoixBoss : MonoBehaviour
         if (playerObject != null)
         {
             player = playerObject.transform;
+            playerMovement = playerObject.GetComponent<FirstPersonController>();
+            playerCharacterController = playerObject.GetComponent<CharacterController>();
         }
         else
         {
@@ -148,11 +169,48 @@ public sealed class LaVoixBoss : MonoBehaviour
                 Debug.LogError("LaVoixBoss could not find Dr. Mara Vellin.", this);
             }
         }
+
+        if (waitForHouseExit && startingHouseFloor == null)
+        {
+            Debug.LogError("LaVoixBoss requires the starting house floor to detect the house exit.", this);
+        }
+    }
+
+    private void CheckForHouseExit()
+    {
+        if (player == null || doctor == null || doctorRescued == null ||
+            !doctorRescued.RuntimeValue || startingHouseFloor == null)
+        {
+            return;
+        }
+
+        Bounds houseBounds = startingHouseFloor.bounds;
+        if (ContainsHorizontalPoint(houseBounds, player.position) ||
+            ContainsHorizontalPoint(houseBounds, doctor.position))
+        {
+            return;
+        }
+
+        houseExitPursuitStarted = true;
+        doctor = null;
+        SetSummonedState(true);
+        BeginPursuit();
+    }
+
+    private static bool ContainsHorizontalPoint(Bounds bounds, Vector3 position)
+    {
+        return position.x >= bounds.min.x && position.x <= bounds.max.x &&
+               position.z >= bounds.min.z && position.z <= bounds.max.z;
     }
 
     private void Update()
     {
-        if (!manifestationSequenceStarted && doctorRescued != null && doctorRescued.RuntimeValue)
+        if (waitForHouseExit && !houseExitPursuitStarted)
+        {
+            CheckForHouseExit();
+        }
+
+        if (!waitForHouseExit && !manifestationSequenceStarted && doctorRescued != null && doctorRescued.RuntimeValue)
         {
             manifestationSequenceStarted = true;
             if (ritualBook == null)
@@ -210,7 +268,7 @@ public sealed class LaVoixBoss : MonoBehaviour
             }
         }
 
-        float playerDistance = GetHorizontalDistanceTo(player);
+        float playerDistance = GetDistanceTo(player);
         if (playerDistance <= oneShotRange)
         {
             OneShotPlayer();
@@ -226,9 +284,27 @@ public sealed class LaVoixBoss : MonoBehaviour
             }
         }
 
-        Vector3 velocity = distance > 0.1f ? (toTarget / distance) * chaseSpeed : Vector3.zero;
+        Vector3 velocity = distance > 0.1f ? (toTarget / distance) * GetPursuitSpeed() : Vector3.zero;
         characterController.SimpleMove(velocity);
         UpdateSpeedAnimation(velocity.magnitude);
+    }
+
+    private float GetPursuitSpeed()
+    {
+        if (!matchPlayerMovementSpeed || playerMovement == null || playerCharacterController == null)
+        {
+            return chaseSpeed;
+        }
+
+        Vector3 playerVelocity = playerCharacterController.velocity;
+        playerVelocity.y = 0f;
+        float currentPlayerSpeed = playerVelocity.magnitude;
+        if (currentPlayerSpeed < 0.1f)
+        {
+            currentPlayerSpeed = playerMovement.MoveSpeed;
+        }
+
+        return Mathf.Min(chaseSpeed, playerMovement.SprintSpeed, currentPlayerSpeed);
     }
 
     private Transform GetClosestPursuitTarget()
@@ -256,6 +332,11 @@ public sealed class LaVoixBoss : MonoBehaviour
         Vector3 offset = target.position - transform.position;
         offset.y = 0f;
         return offset.magnitude;
+    }
+
+    private float GetDistanceTo(Transform target)
+    {
+        return target == null ? float.PositiveInfinity : Vector3.Distance(transform.position, target.position);
     }
 
     /// <summary>
@@ -385,6 +466,11 @@ public sealed class LaVoixBoss : MonoBehaviour
         appearanceEffectTriggered = true;
         transform.position = position;
         SetSummonedState(true);
+        if (fogController != null)
+        {
+            fogController.BeginFogTransition();
+        }
+
         if (characterController != null)
         {
             characterController.enabled = false;
@@ -460,11 +546,11 @@ public sealed class LaVoixBoss : MonoBehaviour
     private void TriggerScream()
     {
         nextScreamTime = Time.time + Random.Range(minScreamInterval, maxScreamInterval);
-        screamFlashEndTime = Time.time + screamShakeDuration;
 
-        if (GetHorizontalDistanceTo(player) > screamRange)
+        if (GetDistanceTo(player) > screamRange)
         {
             PlayScreamAndShake();
+            StartScreamDisorientation(screamDisorientationDuration, 2.5f, 4f, 0.08f, 0.15f);
         }
 
         if (auraParticles != null)
@@ -497,7 +583,8 @@ public sealed class LaVoixBoss : MonoBehaviour
             animator.SetTrigger(AttackHash);
         }
 
-        PlayScreamAndShake();
+        PlayScreamAndShake(closeScreamShakeAmplitude, closeScreamShakeFrequency, closeScreamShakeDuration);
+        StartScreamDisorientation(screamDisorientationDuration, 5f, 8f, 0.2f, 0.3f);
 
         if (playerHp != null)
         {
@@ -508,6 +595,7 @@ public sealed class LaVoixBoss : MonoBehaviour
         {
             playerHealthBar.RefreshDisplay();
             playerHealthBar.ShowGameOver();
+            playerHealthBar.ApplyLaVoixAppearanceDamage();
         }
         else
         {
@@ -525,18 +613,111 @@ public sealed class LaVoixBoss : MonoBehaviour
         PlayScreamAndShake(screamShakeAmplitude, screamShakeFrequency, screamShakeDuration);
     }
 
+    private void StartScreamDisorientation(
+        float duration,
+        float minTilt,
+        float maxTilt,
+        float minOffset,
+        float maxOffset)
+    {
+        if (damageDisorientationCoroutine != null)
+        {
+            StopCoroutine(damageDisorientationCoroutine);
+            RestoreDamageDisorientation();
+        }
+
+        damageDisorientationCoroutine = StartCoroutine(
+            DamageDisorientation(duration, minTilt, maxTilt, minOffset, maxOffset));
+    }
+
+    private IEnumerator DamageDisorientation(
+        float duration,
+        float minTilt,
+        float maxTilt,
+        float minOffset,
+        float maxOffset)
+    {
+        damageDisplacement = Vector3.zero;
+        if (playerMovement != null)
+        {
+            originalMovementSpeedMultiplier = playerMovement.TemporaryMovementSpeedMultiplier;
+            hasMovementSpeedOverride = true;
+            playerMovement.TemporaryMovementSpeedMultiplier =
+                originalMovementSpeedMultiplier * screamMovementSpeedMultiplier;
+        }
+
+        Vector3 side = player != null ? player.right : transform.right;
+        side.y = 0f;
+        side.Normalize();
+        float sideSign = Random.value < 0.5f ? -1f : 1f;
+        side *= sideSign;
+        float displacement = Random.Range(minOffset, maxOffset);
+        float tilt = Random.Range(minTilt, maxTilt) * sideSign;
+        const float slowdownRecoveryStart = 0.75f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            float progress = Mathf.Clamp01(elapsed / duration);
+            float envelope = Mathf.Sin(progress * Mathf.PI);
+            if (playerMovement != null)
+            {
+                playerMovement.CameraRollOffset = tilt * envelope;
+                if (screamMovementSpeedMultiplier > 0f && progress >= slowdownRecoveryStart)
+                {
+                    float recoveryProgress = (progress - slowdownRecoveryStart) / (1f - slowdownRecoveryStart);
+                    playerMovement.TemporaryMovementSpeedMultiplier = Mathf.Lerp(
+                        originalMovementSpeedMultiplier * screamMovementSpeedMultiplier,
+                        originalMovementSpeedMultiplier,
+                        Mathf.SmoothStep(0f, 1f, recoveryProgress));
+                }
+            }
+
+            if (player != null && playerCharacterController != null && playerCharacterController.enabled)
+            {
+                float displacementProgress = progress < 0.25f
+                    ? Mathf.SmoothStep(0f, 1f, progress / 0.25f)
+                    : 1f - Mathf.SmoothStep(0f, 1f, (progress - 0.25f) / 0.75f);
+                float currentOffset = Vector3.Dot(damageDisplacement, side);
+                Vector3 positionBeforeMove = player.position;
+                playerCharacterController.Move(side * (displacement * displacementProgress - currentOffset));
+                damageDisplacement += player.position - positionBeforeMove;
+            }
+
+            elapsed += Mathf.Clamp(Time.unscaledDeltaTime, 0f, 0.05f);
+            yield return null;
+        }
+
+        RestoreDamageDisorientation();
+        damageDisorientationCoroutine = null;
+    }
+
+    private void RestoreDamageDisorientation()
+    {
+        if (playerMovement != null)
+        {
+            playerMovement.CameraRollOffset = 0f;
+            if (hasMovementSpeedOverride)
+            {
+                playerMovement.TemporaryMovementSpeedMultiplier = originalMovementSpeedMultiplier;
+                hasMovementSpeedOverride = false;
+            }
+        }
+
+        if (player != null && playerCharacterController != null &&
+            playerCharacterController.enabled && damageDisplacement.sqrMagnitude > 0.000001f)
+        {
+            Vector3 positionBeforeMove = player.position;
+            playerCharacterController.Move(-damageDisplacement);
+            damageDisplacement += player.position - positionBeforeMove;
+        }
+
+        damageDisplacement = Vector3.zero;
+    }
+
     private void PlayAppearanceEffect()
     {
         PlayScreamAndShake(appearanceShakeAmplitude, appearanceShakeFrequency, appearanceShakeDuration);
-
-        if (playerHealthBar != null)
-        {
-            playerHealthBar.ApplyLaVoixAppearanceDamage();
-        }
-        else
-        {
-            Debug.LogError("LaVoixBoss requires a PlayerHealthBar for the appearance hit effect.", this);
-        }
     }
 
     private void PlayScreamAndShake(float amplitude, float frequency, float duration)
@@ -660,6 +841,7 @@ public sealed class LaVoixBoss : MonoBehaviour
         {
             audioSource = gameObject.AddComponent<AudioSource>();
         }
+        audioSource.volume = screamSourceVolume;
         audioSource.spatialBlend = 0.75f;
         audioSource.minDistance = 4f;
         audioSource.maxDistance = 45f;
