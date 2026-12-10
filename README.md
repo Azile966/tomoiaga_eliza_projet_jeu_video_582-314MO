@@ -8,15 +8,19 @@ Le joueur doit survivre, explorer le village forestier, et découvrir la vérit�
 
 - Caméra: Souris
 
+- Sauter: Espace
+
+- Sprint: Shift
+
 - Intéractions: F
  
 ## Lien itch.io :  [Black Hollow: Echoes]()
  
 ## Crédits
 
-- Musique : Pixabay (  )
+- Musique : Pixabay
 
-- Polices : 
+- Polices : MedievalSharp
 
 - Assets : SynthyStudio
 
