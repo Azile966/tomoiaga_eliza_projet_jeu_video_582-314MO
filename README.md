@@ -18,10 +18,12 @@ Le joueur doit survivre, explorer le village forestier, et découvrir la vérit�
  
 ## Crédits
 
-- Musique : Pixabay
+- Musique : Pixabay - Freesound
 
 - Polices : MedievalSharp
 
-- Assets : SynthyStudio
+- Visuel : Synty Studio - Kenney
+
+- Outils : Unity - Starter Assets - CES
 
 Black Hollow: Echoes par Eliza Tomoiaga
